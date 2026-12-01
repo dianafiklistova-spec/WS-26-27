@@ -1,0 +1,38 @@
+/* Styleguide-Seite (/styleguide) – nur Darstellung der Komponenten */
+.styleguide__intro {
+  display: grid;
+  gap: var(--gap-related);
+  margin-bottom: var(--layout-section-gap);
+}
+.styleguide__eyebrow {
+  color: var(--brand-default);
+}
+.styleguide__muted {
+  color: var(--text-secondary);
+}
+.styleguide__section {
+  display: grid;
+  gap: var(--gap-group);
+  padding: var(--padding-panel);
+  margin-bottom: var(--gap-items);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-panel);
+}
+.styleguide__table {
+  display: grid;
+  gap: var(--gap-group);
+}
+.styleguide__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-group);
+}
+.styleguide__label {
+  display: grid;
+  width: 10rem;
+}
+.styleguide__block {
+  max-width: 24rem;
+}

@@ -1,47 +1,47 @@
 /* ==========================================================================
-   AdonisJS Starter Kit
-   Tokens are the only thing you need to touch to re-theme.
+   SPOTTED · App-Styles
+   Reihenfolge: tokens.css (Design Tokens aus Figma) → base.css (Schriften, Layout,
+   Typo-Klassen) → Komponenten-Styles unten. Farben, Abstände und Radien NUR über
+   Tokens, keine festen Hex- oder px-Werte für Farben/Abstände.
    ========================================================================== */
+@import './tokens.css';
+@import './base.css';
+
+/* Komponenten (eine Datei pro Figma-Komponente) */
+@import './components/button.css';
+@import './components/icon-button.css';
+@import './components/avatar.css';
+@import './components/logo.css';
+@import './components/nav-item.css';
+
+/* Seiten */
+@import './pages/styleguide.css';
 
 :root {
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  /* Brücke: Starter-Kit-Variablen → SPOTTED-Tokens (tokens.css).
+     So übernehmen alle vorhandenen Seiten sofort Farben, Schriften und Radien aus Figma.
+     Neue Styles bitte direkt mit den SPOTTED-Tokens schreiben, nicht mit diesen Namen. */
+  --sans: var(--font-body);
+  --serif: var(--font-display);
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  --serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
 
-  --paper: #f5f5f6;
-  --card: #ffffff;
-  --ink: #0a0a0b;
-  --ink-2: #2a2c30;
-  --muted: #6b6f76;
-  --subtle: #a4a8af;
-  --line: #ededee;
-  --line-2: #dddfe2;
-  --btn: #0a0a0b;
-  --btn-fg: #ffffff;
-  --ring: rgba(10, 10, 11, 0.13);
-  --field: #ffffff;
-  --ok: #18794e;
+  --paper: var(--bg-page);
+  --card: var(--bg-surface);
+  --ink: var(--text-primary);
+  --ink-2: var(--text-primary);
+  --muted: var(--text-secondary);
+  --subtle: var(--text-disabled);
+  --line: var(--border-default);
+  --line-2: var(--border-default);
+  --btn: var(--action-primary);
+  --btn-fg: var(--text-on-action);
+  --ring: color-mix(in srgb, var(--border-focus) 25%, transparent);
+  --field: var(--bg-surface);
+  --ok: var(--status-success-icon);
 
-  --r: 8px;
-  --r-lg: 14px;
+  --r: var(--radius-input);
+  --r-lg: var(--radius-card);
   color-scheme: light;
-}
-
-:root[data-theme='dark'] {
-  --paper: #08080a;
-  --card: #111114;
-  --ink: #ededee;
-  --ink-2: #c4c6ca;
-  --muted: #8b8f97;
-  --subtle: #585c64;
-  --line: #1e1f23;
-  --line-2: #2c2e33;
-  --btn: #ededee;
-  --btn-fg: #0a0a0b;
-  --ring: rgba(237, 237, 238, 0.14);
-  --field: #0c0c0f;
-  --ok: #3ecf8e;
-  color-scheme: dark;
 }
 
 * {
@@ -57,8 +57,8 @@ body {
   font-family: var(--sans);
   background: var(--paper);
   color: var(--ink);
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -97,71 +97,8 @@ input {
 }
 
 /* --- buttons --- */
-.btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  height: 38px;
-  padding: 0 15px;
-  border-radius: var(--r);
-  border: 1px solid transparent;
-  font-size: 14px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition:
-    opacity 0.15s,
-    background 0.15s,
-    border-color 0.15s,
-    color 0.15s,
-    scale 0.15s;
-}
-.btn:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--ring);
-}
-.btn:active:not(:disabled) {
-  scale: 0.96;
-}
-.btn--primary {
-  background: var(--btn);
-  color: var(--btn-fg);
-}
-.btn--primary:hover {
-  opacity: 0.88;
-}
-.btn--secondary {
-  background: var(--card);
-  color: var(--ink);
-  border-color: var(--line-2);
-}
-.btn--secondary:hover {
-  background: var(--paper);
-}
-.btn--ghost {
-  color: var(--ink);
-}
-.btn--ghost:hover {
-  color: var(--muted);
-}
-.btn--block {
-  width: 100%;
-}
-.btn--sm {
-  height: 34px;
-  padding: 0 12px;
-  font-size: 13.5px;
-}
+
 /* extend the hit area to 40px tall without growing the visual */
-.btn--sm::after {
-  content: '';
-  position: absolute;
-  top: -3px;
-  bottom: -3px;
-  left: 0;
-  right: 0;
-}
 
 /* --- fields --- */
 .field {
@@ -209,10 +146,7 @@ input {
 .field__input[data-invalid='true'] {
   border-color: #c0392b;
 }
-:root[data-theme='dark'] .field__input[aria-invalid='true'],
-:root[data-theme='dark'] .field__input[data-invalid='true'] {
-  border-color: #e0685c;
-}
+
 .field__hint {
   font-size: 12.5px;
   color: var(--muted);
@@ -221,9 +155,6 @@ input {
 .field__error {
   font-size: 12.5px;
   color: #c0392b;
-}
-:root[data-theme='dark'] .field__error {
-  color: #e0685c;
 }
 
 /* --- inline link --- */
@@ -271,23 +202,6 @@ input {
 }
 .iconbtn > svg {
   grid-area: 1 / 1;
-}
-
-/* theme toggle icons cross-fade in place, driven by html[data-theme] */
-.themetoggle__icon {
-  opacity: 0;
-  scale: 0.25;
-  filter: blur(4px);
-  transition:
-    opacity 0.3s cubic-bezier(0.2, 0, 0, 1),
-    scale 0.3s cubic-bezier(0.2, 0, 0, 1),
-    filter 0.3s cubic-bezier(0.2, 0, 0, 1);
-}
-:root[data-theme='dark'] .themetoggle__icon--sun,
-:root[data-theme='light'] .themetoggle__icon--moon {
-  opacity: 1;
-  scale: 1;
-  filter: blur(0px);
 }
 
 /* ==========================================================================
@@ -345,9 +259,6 @@ input {
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5) inset,
     0 36px 70px -46px rgba(10, 10, 11, 0.45);
-}
-:root[data-theme='dark'] .prose-card {
-  box-shadow: 0 36px 80px -50px rgba(0, 0, 0, 0.8);
 }
 
 /* staggered enter: each chunk rises in ~100ms after the previous one */
@@ -850,9 +761,7 @@ input {
     transform 0.18s ease,
     opacity 0.18s ease;
 }
-:root[data-theme='dark'] .alert {
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-}
+
 .alert__icon {
   margin: 1px 0 0;
   width: 18px;
@@ -886,9 +795,6 @@ input {
 }
 .alert--destructive .alert__icon {
   color: #c0392b;
-}
-:root[data-theme='dark'] .alert--destructive .alert__icon {
-  color: #e0685c;
 }
 
 /* ==========================================================================
@@ -931,23 +837,23 @@ input {
    Farben & Typo 1:1 aus design-references/SPOTTED_P11_Registrierung_Desktop.html
    ========================================================================== */
 .sp {
-  --sp-bg: #faf9f6;
-  --sp-card: #ffffff;
-  --sp-ink: #24272b;
-  --sp-muted: #626970;
-  --sp-line: #e4e5e6;
-  --sp-accent: #e85d3f;
-  --sp-accent-soft: #fff0ea;
-  --sp-primary: #c94b30;
-  --sp-primary-hover: #a83d26;
-  --sp-green: #344e41;
-  --sp-green-soft: #e8efea;
-  --sp-error: #b42318;
-  --sp-error-soft: #fef3f2;
-  --sp-rule-open: #a9aeb3;
+  --sp-bg: var(--bg-page);
+  --sp-card: var(--bg-surface);
+  --sp-ink: var(--text-primary);
+  --sp-muted: var(--text-secondary);
+  --sp-line: var(--border-default);
+  --sp-accent: var(--action-decor);
+  --sp-accent-soft: var(--action-subtle);
+  --sp-primary: var(--action-primary);
+  --sp-primary-hover: var(--action-primary-hover);
+  --sp-green: var(--brand-default);
+  --sp-green-soft: var(--brand-subtle);
+  --sp-error: var(--status-error-text);
+  --sp-error-soft: var(--status-error-bg);
+  --sp-rule-open: var(--text-disabled);
 
-  --sp-display: 'Bricolage Grotesque', 'DM Sans', sans-serif;
-  --sp-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sp-display: var(--font-display);
+  --sp-body: var(--font-body);
 
   /* Starter-Kit-Tokens für Komponenten (Inputs, Alerts) auf dieser Seite */
   --field: var(--sp-bg);

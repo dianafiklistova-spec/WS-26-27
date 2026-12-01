@@ -13,6 +13,11 @@ import router from '@adonisjs/core/services/router'
 
 router.on('/').render('pages/home').as('home')
 
+/**
+ * Styleguide: alle Komponenten wie in Figma (für das Team zum Nachschlagen)
+ */
+router.on('/styleguide').render('pages/styleguide').as('styleguide')
+
 router
   .group(() => {
     router.get('signup', [controllers.NewAccount, 'create'])
