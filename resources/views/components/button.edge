@@ -1,15 +1,44 @@
-@let(buttonTextFromSlot = await $slots.main())
-@let(buttonText = buttonTextFromSlot.trim() ? buttonTextFromSlot : ($props.get('text') ?? ''))
-@let(variant = $props.get('variant', 'primary'))
-@let(sizeMod = $props.get('size') === 'sm' ? 'btn--sm' : '')
-@let(block = $props.get('block') ? 'btn--block' : '')
-@let(classes = ['btn', `btn--${variant}`, sizeMod, block].filter(Boolean))
+{{--
+  Button  (Figma: Components → Button)
 
-<button {{
-  $props
-    .except(['text', 'variant', 'size', 'block'])
-    .merge({ class: classes })
-    .toAttrs()
-}}>
-  {{{ buttonText }}}
-</button>
+  @!button({ text: 'Spot posten', icon: 'lucide:plus' })
+  @!button({ text: 'Abbrechen', variant: 'text', size: 'small', route: 'home' })
+  @!button({ text: 'Speichern', type: 'submit', block: true })
+
+  variant: 'primary' (Standard) | 'secondary' | 'text' | 'destructive'   ('ghost' = alter Name für 'text')
+  size:    'medium' (48px, Standard) | 'small' (40px)                    ('sm' = alter Name für 'small')
+  icon:    Lucide-Icon vor dem Text, z. B. 'lucide:plus'
+  block:   true = volle Breite
+  href / route (+ routeParams): rendert einen Link <a> statt <button>
+  type:    HTML-Typ ('submit' in Formularen). Alle anderen Attribute werden durchgereicht.
+--}}
+@let(slotText = await $slots.main())
+@let(label = slotText.trim() ? slotText : ($props.get('text') ?? ''))
+@let(variantProp = $props.get('variant', 'primary'))
+@let(variant = variantProp === 'ghost' ? 'text' : variantProp)
+@let(sizeProp = $props.get('size', 'medium'))
+@let(isSmall = sizeProp === 'small' || sizeProp === 'sm')
+@let(icon = $props.get('icon'))
+@let(href = $props.has('href')
+  ? $props.get('href')
+  : $props.get('route')
+    ? urlFor($props.get('route'), $props.get('routeParams'))
+    : null)
+@let(classes = ['button', `button--${variant}`, isSmall ? 'button--small' : '', $props.get('block') ? 'button--block' : ''].filter(Boolean).join(' '))
+@let(ownProps = ['text', 'variant', 'size', 'icon', 'block', 'href', 'route', 'routeParams'])
+
+@if(href)
+  <a {{ $props.except(ownProps).merge({ class: classes, href }).toAttrs() }}>
+    @if(icon)
+      @svg(icon, { class: 'button__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+    @end
+    {{{ label }}}
+  </a>
+@else
+  <button {{ $props.except(ownProps).merge({ class: classes }).toAttrs() }}>
+    @if(icon)
+      @svg(icon, { class: 'button__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+    @end
+    {{{ label }}}
+  </button>
+@end

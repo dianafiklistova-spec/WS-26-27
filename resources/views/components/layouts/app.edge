@@ -8,15 +8,7 @@
 ])
 @let(pageTitle = $props.get('title'))
 <!DOCTYPE html>
-<html
-  lang="en-us"
-  data-theme="{{
-    request.plainCookie('app_theme', {
-      defaultValue: 'light',
-      encoded: false,
-    })
-  }}"
->
+<html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,7 +21,6 @@
       <div class="header__inner">
         @!logo({ size: 28 })
         <div class="header__right">
-          @!themeToggle()
           @link({ route: 'password.edit', class: 'btn btn--ghost btn--sm', 'aria-label': 'Einstellungen' })
             @svg('lucide:settings', { width: 15, height: 15 })
           @end

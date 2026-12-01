@@ -1,14 +1,31 @@
-@let(nameInitials = $props.get('initials'))
-@let(classes = [])
+{{--
+  Avatar  (Figma: Components → Avatar)
+
+  @!avatar({ size: 's', name: user.username, src: user.profileImage })
+  @!avatar({ size: 'l', initials: 'LM' })
+
+  size:     's' (32px) | 'm' (40px, Standard) | 'l' (96px)
+  src:      Profilfoto-URL; ohne Foto werden Initialen gezeigt
+  name:     Nutzername – für den Alt-Text und um Initialen zu bilden
+  initials: eigene Initialen (sonst aus name gebildet)
+--}}
+@let(size = $props.get('size', 'm'))
+@let(name = $props.get('name'))
+@let(cleanName = name ? String(name).replace('@', '') : '')
+@let(nameParts = cleanName.split(/[\s._-]+/).filter(Boolean))
+@let(initials = $props.get('initials') || nameParts.slice(0, 2).map((part) => part[0]).join(''))
+@let(classes = ['avatar', size !== 'm' ? `avatar--${size}` : ''].filter(Boolean).join(' '))
+@let(ownProps = ['size', 'name', 'initials', 'src'])
+
 @if($props.get('src'))
-  <img {{ $props.except(['initials', 'name']).merge({ class: classes }).toAttrs() }} />
-@elseif(nameInitials)
-  <span {{
+  <img {{
     $props
-      .except(['initials', 'name', 'src'])
-      .merge({ class: classes })
+      .except(ownProps)
+      .merge({ class: classes, src: $props.get('src'), alt: name ? `Profilfoto von ${name}` : '' })
       .toAttrs()
-  }}>
-    {{ nameInitials.toUpperCase() }}
+  }} />
+@else
+  <span {{ $props.except(ownProps).merge({ class: classes, 'aria-hidden': 'true' }).toAttrs() }}>
+    {{ initials.toUpperCase() }}
   </span>
 @end

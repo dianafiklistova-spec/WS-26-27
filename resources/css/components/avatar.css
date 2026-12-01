@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Avatar  (Figma: Components → Avatar · Größe S/M/L × Foto/Initialen)
+   Edge: components/avatar.edge
+   S = 32px (Header, Kommentare) · M = 40px (Autor-Box) · L = 96px (Profil)
+   ========================================================================== */
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-avatar);
+  background: var(--brand-subtle);
+  color: var(--brand-default);
+  font-family: var(--font-body);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  user-select: none;
+}
+img.avatar {
+  object-fit: cover;
+  background: var(--action-decor);
+}
+
+.avatar--s {
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}
+.avatar--l {
+  width: 6rem;
+  height: 6rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 700;
+}
