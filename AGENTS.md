@@ -44,6 +44,8 @@ Oberfläche komplett auf **Deutsch**, Ansprache in der **Du-Form**.
   Abmelden und Passwort ändern stehen **nicht** im Header, sondern im Menü ⚙ auf „Mein Profil“.
 - „+ Spot posten“ verlinkt auf die Route **`spots.create`** (zurzeit ein Platzhalter in `start/routes.ts`).
   Beim Umsetzen von „Spot erstellen“ den Routennamen beibehalten.
+- **Prüfung im Browser** (Alpine) ist nur Komfort: gleiche Regeln und Texte wie in `app/validators/*`, der Server prüft immer mit.
+  Werte aus der Datenbank nie direkt in JavaScript schreiben, sondern über `data-*`-Attribute übergeben (XSS).
 - Es gibt **kein Dashboard**: Nach Login und Registrierung geht es zum Feed (`home`).
 
 ## Komponenten: Figma → Edge
@@ -67,6 +69,8 @@ Oberfläche komplett auf **Deutsch**, Ansprache in der **Du-Form**.
 | Abstimmung, Abstimmungs-Balken                             | `components/vote.edge`                                            | neu                  |
 | Kommentar, Kommentar-Eingabe                               | `components/comment.edge`, `comment_form.edge`                    | neu                  |
 | Menü (Neutral/Mit Gefahr)                                  | `components/menu.edge` · `css/components/menu.css`                | ✅ fertig            |
+| Foto-Vorschau (Typ/Größe prüfen, Vorschau)                 | Alpine `imagePreview` in `resources/js/app.js`                    | ✅ fertig            |
+| Feld-Regel (Live-Hinweis, z. B. „Mindestens 8 Zeichen“)    | `css/components/field-rule.css` (`.field-rule`, `.is-ok`)         | ✅ fertig            |
 | Dialog (Löschen bestätigen)                                | `components/dialog.edge`                                          | neu                  |
 
 **Alle fertigen Komponenten mit Beispielen: Seite `/styleguide`** (`pages/styleguide.edge`). Neue Komponenten dort ergänzen.

@@ -14,6 +14,7 @@
 @import './components/logo.css';
 @import './components/nav-item.css';
 @import './components/menu.css';
+@import './components/field-rule.css';
 @import './components/site-header.css';
 
 /* Seiten */
@@ -243,13 +244,6 @@ select {
   align-items: center;
   gap: var(--gap-actions);
 }
-/* Formular-Spalte (z. B. Passwort ändern) */
-.auth__form {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-fields);
-  margin-top: var(--space-24);
-}
 .panel {
   background: var(--card);
   border: 1px solid var(--line-2);
@@ -280,51 +274,6 @@ select {
 .section__header + .section__body {
   margin-top: 18px;
 }
-.sidebar-layout {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-.sidebar-layout__nav {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px;
-  background: var(--card);
-  border: 1px solid var(--line-2);
-  border-radius: var(--r-lg);
-}
-.sidebar-layout__item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: var(--r);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--muted);
-  white-space: nowrap;
-  transition:
-    background 0.15s,
-    color 0.15s;
-}
-.sidebar-layout__item:hover {
-  color: var(--ink);
-}
-.sidebar-layout__item[aria-current='page'] {
-  color: var(--ink);
-  background: color-mix(in oklab, var(--ink) 6%, var(--card));
-}
-.sidebar-layout__item:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 3px var(--ring);
-}
-.sidebar-layout__content {
-  min-width: 0;
-}
-
 .empty {
   margin: auto;
   text-align: center;
@@ -461,14 +410,6 @@ select {
    ========================================================================== */
 
 @media (max-width: 720px) {
-  .sidebar-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
-  .sidebar-layout__nav {
-    flex-direction: row;
-    overflow-x: auto;
-  }
   .panel {
     padding: 20px;
   }
@@ -860,6 +801,12 @@ select {
   flex: 1 1 12rem;
   min-width: 0;
   max-width: 100%;
+}
+.profile__photo {
+  /* Foto-Feld mit Vorschau: gleiche Abstände wie ein normales .field */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 .profile__avatar {
   width: 72px;

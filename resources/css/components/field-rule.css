@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Feld-Regel  (Live-Hinweis unter einem Eingabefeld, z. B. Passwort)
+   „○ Mindestens 8 Zeichen · noch 3“  →  „✓ Mindestens 8 Zeichen“ (grün)
+   Gleiches Verhalten wie .sp-rule in der Registrierung, aber ohne .sp-Wrapper
+   nutzbar (Passwort ändern, später weitere Formulare).
+
+   <p class="field-rule" x-bind:class="pw.length >= 8 && 'is-ok'">
+     <span class="field-rule__mark" aria-hidden="true">@svg('lucide:check', …)</span>
+     <span>Mindestens 8 Zeichen</span>
+   </p>
+   ========================================================================== */
+
+.field-rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+  color: var(--text-secondary);
+}
+
+/* Kreis: offen = noch nicht erfüllt, gefüllt mit Haken = erfüllt */
+.field-rule__mark {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--text-disabled);
+  border-radius: var(--radius-full);
+  color: var(--text-on-action);
+}
+.field-rule__mark svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  visibility: hidden;
+}
+
+.field-rule.is-ok {
+  color: var(--brand-default);
+  font-weight: 600;
+}
+.field-rule.is-ok .field-rule__mark {
+  border: 0;
+  background: var(--brand-default);
+}
+.field-rule.is-ok .field-rule__mark svg {
+  visibility: visible;
+}
