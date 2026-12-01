@@ -75,7 +75,10 @@ button {
   border: none;
   cursor: pointer;
 }
-input {
+input,
+textarea,
+select {
+  /* Formularfelder übernehmen die Schrift der Seite (sonst Browser-Standard, z. B. Monospace in textarea) */
   font: inherit;
 }
 ::selection {
@@ -849,8 +852,14 @@ input {
 }
 .profile__head {
   display: flex;
+  flex-wrap: wrap; /* mobil: Foto-Feld rutscht unter den Avatar statt über den Rand */
   align-items: center;
   gap: 16px;
+}
+.profile__head input[type='file'] {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 100%;
 }
 .profile__avatar {
   width: 72px;
