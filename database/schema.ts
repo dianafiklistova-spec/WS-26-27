@@ -30,15 +30,7 @@ export class CitySchema extends BaseModel {
 }
 
 export class SubcategorySchema extends BaseModel {
-  static $columns = [
-    'categoryId',
-    'createdAt',
-    'createdBy',
-    'id',
-    'name',
-    'normalizedName',
-    'updatedAt',
-  ] as const
+  static $columns = ['categoryId', 'createdAt', 'createdBy', 'id', 'name', 'normalizedName', 'updatedAt'] as const
   $columns = SubcategorySchema.$columns
   @column()
   declare categoryId: number
@@ -57,17 +49,7 @@ export class SubcategorySchema extends BaseModel {
 }
 
 export class UserSchema extends BaseModel {
-  static $columns = [
-    'bio',
-    'createdAt',
-    'email',
-    'id',
-    'password',
-    'profileImage',
-    'role',
-    'updatedAt',
-    'username',
-  ] as const
+  static $columns = ['bio', 'createdAt', 'email', 'id', 'password', 'profileImage', 'role', 'updatedAt', 'username'] as const
   $columns = UserSchema.$columns
   @column()
   declare bio: string | null

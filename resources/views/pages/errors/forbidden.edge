@@ -1,21 +1,12 @@
-@layouts.marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: var(--subtle);">
-          <span class="dot"></span>
-          403
-        </span>
-      </div>
-      <div class="pc-lead"><span>Kein Zugriff.</span> <em>Diese Seite ist für dich gesperrt.</em></div>
-      <p class="pc-para">
-        Du hast keine Berechtigung, diese Seite aufzurufen.
-      </p>
-      <p class="pc-para">
-        @link({ route: 'home', class: 'il' })
-          Zurück zur Startseite
-        @end
-      </p>
-    </article>
+{{-- P14 · Fehlerseite 403 – kein Zugriff (Page Definition 5.14) --}}
+@layouts.app({ title: 'Kein Zugriff' })
+  <div class="empty">
+    <div class="empty__mark">
+      @svg('lucide:lock', { width: 24, height: 24, 'aria-hidden': 'true' })
+    </div>
+    <p class="empty__code">Fehler 403</p>
+    <h1>Kein Zugriff</h1>
+    <p>Du hast keine Berechtigung, diese Seite aufzurufen.</p>
+    @!button({ text: 'Zurück zum Feed', route: 'home' })
   </div>
 @end

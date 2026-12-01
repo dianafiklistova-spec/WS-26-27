@@ -1,0 +1,110 @@
+{{--
+  Header  (Figma: Components → Header · Gast / Angemeldet / Admin · Desktop / Mobil)
+  Wird von components/layouts/app.edge auf jeder Seite eingebunden:
+  @!siteHeader()
+
+  Gast:        Logo · Login · Registrieren · + Spot posten (→ Login)
+  Angemeldet:  Logo · + Spot posten · Avatar „Mein Profil“
+  Admin:       Logo · Admin-Bereich · + Spot posten · Avatar „Mein Profil“
+
+  Mobil (unter 768 px) wie in Figma kürzer, ohne Burger-Menü:
+  Gast   → „Registrieren“ fällt weg (Link steht auf der Login-Seite), „+ Spot“
+  Admin  → Admin-Bereich nur als Icon, „+ Spot“
+  Profil → nur Avatar
+  Ausgeblendete Wörter bleiben für Screenreader lesbar (Klasse .site-header__label).
+
+  Abmelden und Passwort ändern stehen NICHT im Header, sondern auf „Mein Profil“
+  im Menü ⚙ (laut Page Definition).
+
+  Sticky: Der Header bleibt oben stehen; sobald gescrollt wird, bekommt er
+  einen leichten Schatten (Alpine: scrolled).
+--}}
+@let(user = auth?.user)
+@let(isAdmin = user && user.isAdmin)
+@let(profileHref = urlFor('profile.show'))
+@let(onProfile = request.url() === profileHref || request.url().startsWith(`${profileHref}/`))
+{{-- Mobil kurzes „Spot“, wo es sonst eng wird (Gast und Admin) --}}
+@let(shortPostLabel = !user || isAdmin)
+
+<header
+  class="site-header"
+  x-data="{ scrolled: false }"
+  x-init="scrolled = window.scrollY > 0"
+  x-on:scroll.window.passive="scrolled = window.scrollY > 0"
+  x-bind:class="scrolled && 'site-header--scrolled'"
+>
+  <div class="page-container site-header__inner">
+    {{-- Linker Bereich: Logo (führt zum Feed) und – nur für Admins – Admin-Bereich --}}
+    <div class="site-header__start">
+      @!logo()
+      @if(isAdmin)
+        <nav class="site-header__nav" aria-label="Administration">
+          @navLink({
+            route: 'admin.index',
+            icon: 'lucide:layout-grid',
+            class: 'site-header__admin',
+          })
+            <span class="site-header__label">Admin-Bereich</span>
+          @end
+        </nav>
+      @end
+    </div>
+    {{-- Rechter Bereich: Aktionen abhängig vom Login-Status --}}
+    <div class="site-header__actions">
+      @if(user)
+        @button({
+          route: 'spots.create',
+          icon: 'lucide:plus',
+          size: 'small',
+          'aria-label': 'Spot posten',
+        })
+          @if(shortPostLabel)
+            <span class="site-header__desktop-only">Spot posten</span>
+            <span class="site-header__mobile-only">Spot</span>
+          @else
+            Spot posten
+          @end
+        @end
+
+        <a
+          href="{{ profileHref }}"
+          class="site-header__profile"
+          aria-current="{{ onProfile ? 'page' : 'false' }}"
+        >
+          @!avatar({
+            size: 's',
+            name: user.username,
+            initials: user.initials,
+            src: user.profileImage,
+            alt: '',
+          })
+          <span class="site-header__label">Mein Profil</span>
+        </a>
+      @else
+        @!button({
+          text: 'Login',
+          route: 'session.create',
+          variant: 'text',
+          size: 'small',
+        })
+        @!button({
+          text: 'Registrieren',
+          route: 'new_account.create',
+          variant: 'secondary',
+          size: 'small',
+          class: 'site-header__desktop-only',
+        })
+        {{-- Gäste landen über die Auth-Middleware auf dem Login (Page Definition 5.1) --}}
+        @button({
+          route: 'spots.create',
+          icon: 'lucide:plus',
+          size: 'small',
+          'aria-label': 'Spot posten',
+        })
+          <span class="site-header__desktop-only">Spot posten</span>
+          <span class="site-header__mobile-only">Spot</span>
+        @end
+      @end
+    </div>
+  </div>
+</header>

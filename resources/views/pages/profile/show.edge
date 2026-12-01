@@ -4,6 +4,20 @@
       @link({ route: 'profile.edit', class: 'btn btn--secondary btn--sm' })
         Profil bearbeiten
       @end
+
+      {{-- Menü ⚙: Passwort ändern und Abmelden (laut Page Definition auf „Mein Profil“, nicht im Header) --}}
+      @menu({ icon: 'lucide:settings', label: 'Einstellungen' })
+        @link({ route: 'password.edit', class: 'menu__item', role: 'menuitem' })
+          @svg('lucide:key-round', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+          Passwort ändern
+        @end
+        @form({ route: 'session.destroy', method: 'POST' })
+          <button type="submit" class="menu__item" role="menuitem">
+            @svg('lucide:log-out', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+            Abmelden
+          </button>
+        @end
+      @end
     @end
 
     <section class="panel profile">

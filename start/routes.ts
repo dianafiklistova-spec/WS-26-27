@@ -13,6 +13,11 @@ import router from '@adonisjs/core/services/router'
 
 router.on('/').render('pages/home').as('home')
 
+/**
+ * Styleguide: alle Komponenten wie in Figma (für das Team zum Nachschlagen)
+ */
+router.on('/styleguide').render('pages/styleguide').as('styleguide')
+
 router
   .group(() => {
     router.get('signup', [controllers.NewAccount, 'create'])
@@ -25,8 +30,11 @@ router
 
 router
   .group(() => {
-    router.on('/dashboard').render('pages/dashboard').as('dashboard')
     router.post('logout', [controllers.Session, 'destroy'])
+
+    // Spot erstellen: PLATZHALTER, damit „+ Spot posten“ im Header funktioniert.
+    // Beim Umsetzen durch den Controller ersetzen, Name „spots.create“ beibehalten.
+    router.on('/spots/create').render('pages/spots/create').as('spots.create')
 
     // Eigenes Profil (US-02)
     router.get('profile', [controllers.Profile, 'show'])

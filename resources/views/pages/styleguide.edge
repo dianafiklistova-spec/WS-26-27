@@ -1,0 +1,138 @@
+{{--
+  Styleguide – alle Komponenten in allen Varianten (wie „Varianten“ in Figma).
+  Zum Vergleichen mit Figma und als Nachschlagewerk für das Team: /styleguide
+  Hover und Gedrückt mit der Maus testen; Fokus mit der Tab-Taste.
+--}}
+@let(variants = [
+  { key: 'primary', name: 'Primary', note: 'Hauptaktion' },
+  { key: 'secondary', name: 'Secondary', note: 'Nebenaktion' },
+  { key: 'text', name: 'Text', note: 'Ohne Fläche' },
+  { key: 'destructive', name: 'Destructive', note: 'Löschen' },
+])
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Styleguide – SPOTTED</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+  </head>
+  <body>
+    <main class="page-container page-main styleguide">
+      <header class="styleguide__intro">
+        <p class="type-label styleguide__eyebrow">SPOTTED / KOMPONENTEN</p>
+        <h1 class="type-h1">Styleguide</h1>
+        <p class="type-body styleguide__muted">
+          Alle Basis-Komponenten aus Figma als Code. Hover und Gedrückt mit der Maus testen, Fokus mit der Tab-Taste.
+        </p>
+      </header>
+
+      {{-- Button --}}
+      <section class="styleguide__section">
+        <h2 class="type-h2">Button</h2>
+        <p class="type-body-small styleguide__muted">components/button.edge · @!button({ text, variant, size, icon, block, href })</p>
+        <div class="styleguide__table">
+          @each(v in variants)
+            <div class="styleguide__row">
+              <div class="styleguide__label">
+                <span class="type-label">{{ v.name }}</span>
+                <span class="type-caption styleguide__muted">{{ v.note }}</span>
+              </div>
+              @!button({ text: 'Spot posten', variant: v.key, icon: 'lucide:plus' })
+              @!button({ text: 'Spot posten', variant: v.key })
+              @!button({ text: 'Spot posten', variant: v.key, size: 'small', icon: 'lucide:plus' })
+              @!button({ text: 'Inaktiv', variant: v.key, disabled: true })
+            </div>
+          @end
+        </div>
+        <div class="styleguide__block">
+          @!button({ text: 'Konto erstellen', block: true })
+        </div>
+      </section>
+
+      {{-- Icon-Button --}}
+      <section class="styleguide__section">
+        <h2 class="type-h2">Icon-Button</h2>
+        <p class="type-body-small styleguide__muted">components/icon_button.edge · @!iconButton({ icon, label, variant, size })</p>
+        <div class="styleguide__row">
+          <div class="styleguide__label"><span class="type-label">Secondary</span></div>
+          @!iconButton({ icon: 'lucide:settings', label: 'Einstellungen' })
+          @!iconButton({ icon: 'lucide:settings', label: 'Einstellungen (offen)', 'aria-expanded': 'true' })
+          @!iconButton({ icon: 'lucide:settings', label: 'Einstellungen', size: 'small' })
+          @!iconButton({ icon: 'lucide:settings', label: 'Einstellungen', disabled: true })
+        </div>
+        <div class="styleguide__row">
+          <div class="styleguide__label"><span class="type-label">Ghost</span></div>
+          @!iconButton({ icon: 'lucide:ellipsis-vertical', label: 'Aktionen', variant: 'ghost' })
+          @!iconButton({ icon: 'lucide:ellipsis-vertical', label: 'Aktionen (offen)', variant: 'ghost', 'aria-expanded': 'true' })
+          @!iconButton({ icon: 'lucide:ellipsis-vertical', label: 'Aktionen', variant: 'ghost', size: 'small' })
+          @!iconButton({ icon: 'lucide:ellipsis-vertical', label: 'Aktionen', variant: 'ghost', disabled: true })
+        </div>
+      </section>
+
+      {{-- Avatar --}}
+      <section class="styleguide__section">
+        <h2 class="type-h2">Avatar</h2>
+        <p class="type-body-small styleguide__muted">components/avatar.edge · @!avatar({ size, name, src, initials })</p>
+        <div class="styleguide__row">
+          <div class="styleguide__label"><span class="type-label">S · M · L</span></div>
+          @!avatar({ size: 's', name: '@lena.m' })
+          @!avatar({ name: '@mila.spottet' })
+          @!avatar({ size: 'l', name: '@mila.spottet' })
+        </div>
+      </section>
+
+      {{-- Logo --}}
+      <section class="styleguide__section">
+        <h2 class="type-h2">Logo (Platzhalter)</h2>
+        <p class="type-body-small styleguide__muted">components/logo.edge · @!logo({ size: 'l' | 's' })</p>
+        <div class="styleguide__row">
+          <div class="styleguide__label"><span class="type-label">L · S</span></div>
+          @!logo({ size: 'l' })
+          @!logo({ size: 's' })
+        </div>
+      </section>
+
+      {{-- Nav-Item --}}
+      <section class="styleguide__section">
+        <h2 class="type-h2">Nav-Item</h2>
+        <p class="type-body-small styleguide__muted">components/nav_link.edge · @!navLink({ route, label, icon, iconOnly })</p>
+        <div class="styleguide__row">
+          <div class="styleguide__label"><span class="type-label">Default · Aktiv · Nur Icon</span></div>
+          @!navLink({ href: '/admin', label: 'Admin-Bereich', icon: 'lucide:layout-dashboard' })
+          @!navLink({ href: '/styleguide', label: 'Aktuelle Seite', icon: 'lucide:map-pin' })
+          @!navLink({ href: '/admin', label: 'Admin-Bereich', icon: 'lucide:layout-dashboard', iconOnly: true })
+        </div>
+      </section>
+
+      {{-- Menü --}}
+      <section class="styleguide__section">
+        <h2 class="type-h2">Menü</h2>
+        <p class="type-body-small styleguide__muted">components/menu.edge · @menu({ icon, label, align }) … Einträge mit class „menu__item“ … @end</p>
+        <div class="styleguide__row">
+          <div class="styleguide__label"><span class="type-label">Neutral · Mit Gefahr</span></div>
+          @menu({ icon: 'lucide:settings', label: 'Einstellungen' })
+            <a href="#" class="menu__item" role="menuitem">
+              @svg('lucide:key-round', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Passwort ändern
+            </a>
+            <button type="button" class="menu__item" role="menuitem">
+              @svg('lucide:log-out', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Abmelden
+            </button>
+          @end
+          @menu({ icon: 'lucide:ellipsis-vertical', label: 'Aktionen für diesen Spot' })
+            <a href="#" class="menu__item" role="menuitem">
+              @svg('lucide:pencil', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Bearbeiten
+            </a>
+            <button type="button" class="menu__item menu__item--danger" role="menuitem">
+              @svg('lucide:trash-2', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Löschen
+            </button>
+          @end
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

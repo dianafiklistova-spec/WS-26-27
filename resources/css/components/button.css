@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Button  (Figma: Components → Button · Typ × Größe × Zustand)
+   Edge: components/button.edge
+   Typen: primary · secondary · text · destructive   Größen: medium (48px) · small (40px)
+   Die alten Starter-Klassen (.btn, .btn--sm, .btn--ghost …) zeigen auf dieselben Styles,
+   damit bestehende Seiten weiter funktionieren. Neuen Code bitte mit .button schreiben.
+   ========================================================================== */
+
+.button,
+.btn {
+  --button-border: 1.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gap-related);
+  min-height: 3rem;
+  /* Rahmen liegt innen (wie in Figma) – daher Padding minus Rahmenbreite */
+  padding: calc(var(--padding-control-y) - var(--button-border))
+    calc(var(--padding-button-x) - var(--button-border));
+  border: var(--button-border) solid transparent;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-button);
+  line-height: var(--line-height-button);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.button__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* --- Größen --- */
+.button--small,
+.btn--sm {
+  min-height: 2.5rem;
+  padding: calc(var(--padding-button-sm-y) - var(--button-border))
+    calc(var(--padding-button-sm-x) - var(--button-border));
+}
+.button--block,
+.btn--block {
+  width: 100%;
+}
+
+/* --- Primary: Hauptaktion (z. B. „Spot posten“, „Veröffentlichen“) --- */
+.button--primary,
+.btn--primary,
+.btn:not(.btn--secondary, .btn--ghost) {
+  background: var(--action-primary);
+  color: var(--text-on-action);
+}
+.button--primary:active,
+.btn--primary:active {
+  background: var(--action-primary-hover);
+}
+
+/* --- Secondary: Nebenaktion, grüner Rahmen --- */
+.button--secondary,
+.btn--secondary {
+  background: var(--bg-surface);
+  border-color: var(--brand-default);
+  color: var(--brand-default);
+}
+.button--secondary:active,
+.btn--secondary:active,
+.button--secondary[aria-pressed='true'],
+.button--secondary[aria-expanded='true'] {
+  background: var(--brand-subtle-border);
+  border-color: var(--brand-hover);
+  color: var(--brand-hover);
+}
+
+/* --- Text: ohne Fläche (z. B. „Abbrechen“, „Login“) --- */
+.button--text,
+.btn--ghost {
+  background: transparent;
+  color: var(--text-link);
+}
+.button--text:active,
+.btn--ghost:active {
+  background: var(--brand-subtle-border);
+  color: var(--brand-hover);
+}
+
+/* --- Destructive: gefährliche Aktion (Löschen) --- */
+.button--destructive {
+  background: var(--action-destructive);
+  color: var(--text-on-action);
+}
+.button--destructive:active {
+  background: var(--action-destructive-hover);
+}
+
+/* --- Hover nur mit Maus --- */
+@media (hover: hover) {
+  .button--primary:hover,
+  .btn--primary:hover,
+  .btn:not(.btn--secondary, .btn--ghost):hover {
+    background: var(--action-primary-hover);
+  }
+  .button--secondary:hover,
+  .btn--secondary:hover {
+    background: var(--brand-subtle);
+  }
+  .button--text:hover,
+  .btn--ghost:hover {
+    background: var(--brand-subtle);
+    color: var(--brand-hover);
+  }
+  .button--destructive:hover {
+    background: var(--action-destructive-hover);
+  }
+}
+
+/* --- Inaktiv (disabled) --- */
+.button:disabled,
+.button[aria-disabled='true'],
+.btn:disabled {
+  cursor: not-allowed;
+  color: var(--text-disabled);
+  background: var(--bg-disabled);
+  border-color: transparent;
+}
+.button--secondary:disabled,
+.button--secondary[aria-disabled='true'],
+.btn--secondary:disabled {
+  background: var(--bg-surface);
+  border-color: var(--border-default);
+}
+.button--text:disabled,
+.button--text[aria-disabled='true'],
+.btn--ghost:disabled {
+  background: transparent;
+}

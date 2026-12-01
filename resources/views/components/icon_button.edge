@@ -1,0 +1,33 @@
+{{--
+  Icon-Button  (Figma: Components → Icon-Button)
+
+  @!iconButton({ icon: 'lucide:settings', label: 'Einstellungen' })
+  @!iconButton({ icon: 'lucide:ellipsis-vertical', label: 'Aktionen für diesen Spot', variant: 'ghost', size: 'small' })
+
+  icon:    Lucide-Icon (Pflicht)
+  label:   Text für Screenreader (Pflicht) – wird zu aria-label
+  variant: 'secondary' (Standard, mit Rahmen) | 'ghost' (ohne Rahmen)
+  size:    'medium' (48px, Standard) | 'small' (40px)
+  href / route: rendert einen Link <a>
+  Für Menüs/Umschalter zusätzlich 'aria-expanded' bzw. 'aria-pressed' mitgeben.
+--}}
+@let(variant = $props.get('variant', 'secondary'))
+@let(isSmall = $props.get('size') === 'small')
+@let(iconSize = isSmall ? 20 : 24)
+@let(href = $props.has('href')
+  ? $props.get('href')
+  : $props.get('route')
+    ? urlFor($props.get('route'), $props.get('routeParams'))
+    : null)
+@let(classes = ['icon-button', `icon-button--${variant}`, isSmall ? 'icon-button--small' : '', $props.get('class')].filter(Boolean).join(' '))
+@let(ownProps = ['icon', 'label', 'variant', 'size', 'href', 'route', 'routeParams', 'class'])
+
+@if(href)
+  <a {{ $props.except(ownProps).merge({ class: classes, href, 'aria-label': $props.get('label') }).toAttrs() }}>
+    @svg($props.get('icon'), { class: 'icon-button__icon', width: iconSize, height: iconSize, 'aria-hidden': 'true' })
+  </a>
+@else
+  <button {{ $props.except(ownProps).merge({ class: classes, type: 'button', 'aria-label': $props.get('label') }).toAttrs() }}>
+    @svg($props.get('icon'), { class: 'icon-button__icon', width: iconSize, height: iconSize, 'aria-hidden': 'true' })
+  </button>
+@end

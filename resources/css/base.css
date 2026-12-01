@@ -1,0 +1,173 @@
+/* ==========================================================================
+   SPOTTED · Basis-Styles
+   Schriften (selbst gehostet), Grundelemente, Fokus, Layout-Container,
+   Raster und Typografie-Klassen. Baut auf tokens.css auf.
+   ========================================================================== */
+
+/* --- Schriften: selbst gehostet über npm (@fontsource), kein Google-Server (DSGVO) --- */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/dm-sans';
+
+/* --- Grundelemente --- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Sichtbarer Fokus nur bei Tastatur (Barrierefreiheit) */
+:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Hover-Effekte nur mit Maus (siehe Elevation-Regeln) */
+@media (hover: none) {
+  .hover-lift:hover {
+    box-shadow: none;
+  }
+}
+
+/* Für Screenreader sichtbar, optisch versteckt (z. B. Label der Suche) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Layout --- */
+/* Inhalt: mobil volle Breite mit Seitenrand, ab 1200px max. 1200px zentriert */
+.page-container {
+  width: 100%;
+  max-width: calc(var(--layout-max-width) + 2 * var(--layout-page-margin));
+  margin-inline: auto;
+  padding-inline: var(--layout-page-margin);
+}
+/* Seiteninhalt unter dem Header */
+.page-main {
+  padding-top: var(--layout-header-to-content);
+  padding-bottom: var(--layout-page-bottom);
+}
+/* Schmale Spalte für Formulare (8 von 12 Spalten ≈ 792px), zentriert */
+.page-narrow {
+  max-width: 49.5rem;
+  margin-inline: auto;
+}
+/* Abstand zwischen großen Abschnitten */
+.stack-sections > * + * {
+  margin-top: var(--layout-section-gap);
+}
+
+/* Raster: 4 Spalten mobil, 8 ab Tablet, 12 ab Desktop */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+/* Spot-Karten: 1 Spalte mobil, 2 ab Tablet, 3 ab Desktop */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap-items);
+}
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1200px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --- Elevation-Helfer --- */
+.elevation-sm {
+  box-shadow: var(--elevation-sm);
+}
+.elevation-md {
+  box-shadow: var(--elevation-md);
+}
+.elevation-lg {
+  box-shadow: var(--elevation-lg);
+}
+
+/* --- Typografie-Klassen (= Text-Styles „Type/…“ in Figma) --- */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  letter-spacing: -0.02em;
+}
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+  letter-spacing: -0.015em;
+}
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--font-size-h2);
+  line-height: var(--line-height-h2);
+  letter-spacing: -0.01em;
+}
+.type-h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+}
+.type-body {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+.type-body-small {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+}
+.type-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+.type-button {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--font-size-button);
+  line-height: var(--line-height-button);
+}
+.type-caption {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+}

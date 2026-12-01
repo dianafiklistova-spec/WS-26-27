@@ -1,20 +1,40 @@
 {{--
-  A link that marks itself with aria-current="page" when the current URL
-  matches its route. By default nested URLs count as a match, so a
-  "Settings" link stays active on "/settings/security". Pass `exact: true`
-  to only match the route itself.
+  Nav-Item  (Figma: Components → Nav-Item) – Navigationspunkt oder Reiter.
+  Markiert sich selbst als aktiv (aria-current="page"), wenn die aktuelle URL passt.
+  Unterseiten zählen mit (z. B. /admin/kategorien bei /admin). exact: true = nur genau diese Seite.
+
+  @!navLink({ route: 'admin.index', label: 'Admin-Bereich', icon: 'lucide:layout-dashboard' })
+  @!navLink({ route: 'admin.index', label: 'Admin-Bereich', icon: 'lucide:layout-dashboard', iconOnly: true })
+
+  iconOnly: true = nur Icon (mobil); label wird dann zum aria-label
+  Alter Aufruf mit Slot-Inhalt funktioniert weiter.
 --}}
-@let(linkHref = urlFor($props.get('route')))
+@let(linkHref = $props.has('href') ? $props.get('href') : urlFor($props.get('route'), $props.get('routeParams')))
 @let(currentPath = request.url())
 @let(isActive = $props.get('exact')
   ? currentPath === linkHref
   : currentPath === linkHref || currentPath.startsWith(`${linkHref}/`))
+@let(label = $props.get('label'))
+@let(icon = $props.get('icon'))
+@let(iconOnly = $props.get('iconOnly'))
+@let(classes = ['nav-item', iconOnly ? 'nav-item--icon-only' : '', $props.get('class')].filter(Boolean).join(' '))
 
 <a {{
   $props
-    .except(['route', 'exact'])
-    .merge({ href: linkHref, 'aria-current': isActive ? 'page' : false })
+    .except(['route', 'routeParams', 'href', 'exact', 'label', 'icon', 'iconOnly', 'class'])
+    .merge({
+      href: linkHref,
+      class: classes,
+      'aria-current': isActive ? 'page' : false,
+      'aria-label': iconOnly ? label : false,
+    })
     .toAttrs()
 }}>
+  @if(icon)
+    @svg(icon, { class: 'nav-item__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+  @end
+  @if(label && !iconOnly)
+    {{ label }}
+  @end
   {{{ await $slots.main() }}}
 </a>

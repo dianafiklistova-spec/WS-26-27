@@ -1,49 +1,105 @@
-@layouts.auth()
-  <h1 class="auth__title">Welcome back</h1>
-  <p class="auth__sub">Sign in to continue building.</p>
-  @form({
-    route: 'session.store',
-    method: 'POST',
-    class: 'auth__form',
-    'x-data': '{ submitting: false }',
-    'x-on:submit': 'submitting = true',
-  })
-    @field.root({ name: 'email' })
-      @!field.label({ text: 'Email' })
-      @!input.control({
-        type: 'email',
-        autocomplete: 'username',
-        placeholder: 'you@example.com',
+{{--
+  P10 · Login
+  Nutzt das gemeinsame Layout und dieselbe Karte wie die Registrierung (Klassen „sp-“).
+
+  Formular → POST session.store → SessionController.store()
+  Falsche E-Mail oder falsches Passwort: AdonisJS leitet zurück, die Meldung
+  erscheint oben als Hinweis (partials/flash_alerts).
+--}}
+@layouts.app({ title: 'Login' })
+  <div class="sp">
+    <section class="sp-card" aria-labelledby="h-login">
+      <div class="sp-intro">
+        <p class="sp-eyebrow"><span class="sp-dot" aria-hidden="true"></span>Login</p>
+        <h1 id="h-login" class="sp-title">Willkommen <span class="sp-highlight">zurück</span></h1>
+        <p class="sp-lead">Melde dich an, um Spots zu posten, abzustimmen und zu kommentieren.</p>
+      </div>
+      @form({
+        route: 'session.store',
+        method: 'POST',
+        class: 'sp-form',
+        novalidate: true,
+        'x-data': '{ submitting: false, showPw: false }',
+        'x-on:submit': 'submitting = true',
       })
-      @!field.error()
-    @end
-    @field.root({ name: 'password' })
-      @!field.label({ text: 'Password' })
-      @!input.control({
-        type: 'password',
-        autocomplete: 'current-password',
-        placeholder: '••••••••',
-      })
-      @!field.error()
-    @end
-    @!button({
-      text: 'Sign in',
-      type: 'submit',
-      block: true,
-      style: 'margin-top: 4px;',
-      'x-bind:disabled': 'submitting',
-      'x-text': "submitting ? 'One moment…' : 'Sign in'",
-    })
-  @end
+        {{-- E-Mail-Adresse --}}
+        @field.root({ name: 'email' })
+          @!field.label({ text: 'E-Mail-Adresse' })
+          <div class="sp-input">
+            @svg('lucide:mail', {
+              class: 'sp-input__icon',
+              width: 20,
+              height: 20,
+              'aria-hidden': 'true',
+            })
+            @!input.control({
+              class: 'sp-input__control',
+              type: 'email',
+              autocomplete: 'username',
+              required: true,
+              placeholder: 'name@beispiel.de',
+            })
+          </div>
+          @!field.error()
+        @end
+        {{-- Passwort --}}
+        @field.root({ name: 'password' })
+          @!field.label({ text: 'Passwort' })
+          <div class="sp-input sp-input--toggle">
+            @svg('lucide:lock', {
+              class: 'sp-input__icon',
+              width: 20,
+              height: 20,
+              'aria-hidden': 'true',
+            })
+            @!input.control({
+              class: 'sp-input__control',
+              type: 'password',
+              autocomplete: 'current-password',
+              required: true,
+              placeholder: 'Dein Passwort',
+              'x-bind:type': "showPw ? 'text' : 'password'",
+            })
+            <button
+              type="button"
+              class="sp-eye"
+              aria-controls="password"
+              aria-label="Passwort anzeigen"
+              aria-pressed="false"
+              x-on:click="showPw = !showPw"
+              x-bind:aria-label="showPw ? 'Passwort verbergen' : 'Passwort anzeigen'"
+              x-bind:aria-pressed="showPw ? 'true' : 'false'"
+            >
+              <span x-show="!showPw">
+                @svg('lucide:eye', { width: 20, height: 20, 'aria-hidden': 'true' })
+              </span>
+              <span x-show="showPw" x-cloak>
+                @svg('lucide:eye-off', { width: 20, height: 20, 'aria-hidden': 'true' })
+              </span>
+            </button>
+          </div>
+          @!field.error()
+        @end
+        @button({
+          type: 'submit',
+          variant: 'primary',
+          block: true,
+          'x-bind:disabled': 'submitting',
+        })
+          <span x-text="submitting ? 'Einen Moment …' : 'Einloggen'">Einloggen</span>
+        @end
+      @end
+      {{-- Zur Registrierung --}}
+      <div class="sp-foot">
+        <p>
+          
+          Noch kein Konto?
 
-  <p class="auth__foot">
-    
-
-    New here?
-
-
-    @link({ route: 'new_account.create', class: 'il' })
-      Create an account
-    @end
-  </p>
+          @link({ route: 'new_account.create', class: 'sp-foot__link' })
+            Registrieren
+          @end
+        </p>
+      </div>
+    </section>
+  </div>
 @end
