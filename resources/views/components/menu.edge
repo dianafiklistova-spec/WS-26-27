@@ -1,0 +1,40 @@
+{{--
+  Menü  (Figma: Components → Menü · Typ=Neutral / Mit Gefahr)
+  Icon-Button öffnet eine kleine Liste mit Aktionen (z. B. ⚙ auf „Mein Profil“).
+
+  @menu({ icon: 'lucide:settings', label: 'Einstellungen' })
+  @link({ route: 'password.edit', class: 'menu__item', role: 'menuitem' })
+  @svg('lucide:key-round', { class: 'menu__icon', 'aria-hidden': 'true' })
+  Passwort ändern
+  @end
+  @end
+
+  icon:   Lucide-Icon des Auslösers (Pflicht)
+  label:  Text für Screenreader (Pflicht) – auch Name der Liste
+  align:  'end' (Standard, rechtsbündig am Button) | 'start'
+
+  Einträge: Links oder Buttons mit class „menu__item“ (Gefahr: „menu__item menu__item--danger“).
+  Schließt bei Klick außerhalb und mit Escape (Alpine.js).
+--}}
+@let(align = $props.get('align', 'end'))
+
+<div
+  class="menu menu--{{ align }}"
+  x-data="{ open: false }"
+  x-on:keydown.escape.window="if (open) { open = false; $refs.trigger.focus() }"
+  x-on:click.outside="open = false"
+>
+  @!iconButton({
+    icon: $props.get('icon'),
+    label: $props.get('label'),
+    'aria-haspopup': 'true',
+    'aria-expanded': 'false',
+    'x-ref': 'trigger',
+    'x-on:click': 'open = !open',
+    'x-bind:aria-expanded': "open ? 'true' : 'false'",
+  })
+
+  <div class="menu__panel" role="menu" aria-label="{{ $props.get('label') }}" x-show="open" x-cloak>
+    {{{ await $slots.main() }}}
+  </div>
+</div>

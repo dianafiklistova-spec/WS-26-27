@@ -1,0 +1,15 @@
+{{--
+  P03 · Spot erstellen – PLATZHALTER
+  Damit „+ Spot posten“ im Header schon funktioniert. Wird ersetzt, sobald
+  die User Story „Spot erstellen“ umgesetzt ist (Route spots.create behalten!).
+--}}
+@layouts.app({ title: 'Spot posten' })
+  <div class="empty">
+    <div class="empty__mark">
+      @svg('lucide:plus', { width: 24, height: 24, 'aria-hidden': 'true' })
+    </div>
+    <h1>Spot posten</h1>
+    <p>Das Formular zum Erstellen eines Spots folgt in Kürze.</p>
+    @!button({ text: 'Zurück zum Feed', route: 'home', variant: 'secondary' })
+  </div>
+@end

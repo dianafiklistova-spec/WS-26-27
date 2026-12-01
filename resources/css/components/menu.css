@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Menü  (Figma: Components → Menü · Typ=Neutral / Mit Gefahr)
+   Edge: components/menu.edge
+   Schwebende Liste unter einem Icon-Button → Schatten elevation-md.
+   ========================================================================== */
+
+.menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.menu__panel {
+  position: absolute;
+  top: calc(100% + var(--space-8));
+  z-index: 15;
+  min-width: 13.5rem;
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-tight);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-dropdown);
+  box-shadow: var(--elevation-md);
+}
+.menu--end .menu__panel {
+  right: 0;
+}
+.menu--start .menu__panel {
+  left: 0;
+}
+
+/* Eintrag: Link oder Button, Icon + Text */
+.menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-related);
+  width: 100%;
+  min-height: 2.75rem; /* Klickfläche ≥ 44px */
+  padding: var(--padding-chip-y) var(--padding-chip-x);
+  border-radius: var(--radius-8);
+  color: var(--text-primary);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+.menu__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+.menu__item--danger {
+  color: var(--action-destructive);
+}
+/* Formulare im Menü (z. B. Abmelden per POST) sollen sich wie ein Eintrag verhalten */
+.menu__panel form {
+  display: contents;
+}
+
+@media (hover: hover) {
+  .menu__item:hover {
+    background: var(--bg-page);
+  }
+}

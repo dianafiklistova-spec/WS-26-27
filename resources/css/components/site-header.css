@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Header  (Figma: Components → Header · Gast / Angemeldet / Admin · Desktop / Mobil)
+   Edge: components/site_header.edge (eingebunden in components/layouts/app.edge)
+   Mobil 64 px hoch, ab 768 px 72 px. Sticky, Schatten erst beim Scrollen.
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+  transition: box-shadow 0.2s;
+}
+.site-header--scrolled {
+  box-shadow: var(--elevation-sm);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-items);
+  min-height: 4rem; /* 64px wie in Figma (Mobil) */
+}
+
+.site-header__start,
+.site-header__actions,
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-related);
+  min-width: 0;
+}
+.site-header__actions {
+  gap: var(--gap-related);
+}
+
+/* --- Profil-Link: Avatar + „Mein Profil“ (Desktop als Pill mit Rahmen) --- */
+.site-header__profile {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-related);
+  border-radius: var(--radius-chip);
+  color: var(--text-primary);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.15s;
+}
+.site-header__profile[aria-current='page'] .avatar {
+  box-shadow: 0 0 0 2px var(--brand-default);
+}
+
+/* --- Wörter, die mobil verschwinden, für Screenreader aber bleiben --- */
+.site-header__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+/* Admin-Bereich mobil nur als Icon: quadratischer Klickbereich */
+.site-header__admin {
+  padding: var(--padding-chip-y);
+}
+
+/* Nur mobil bzw. nur Desktop sichtbar (display: none = auch für Screenreader weg) */
+.site-header__desktop-only {
+  display: none;
+}
+
+/* ==========================================================================
+   Ab 768 px (Tablet + Desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .site-header__inner {
+    min-height: 4.5rem; /* 72px wie in Figma (Desktop) */
+  }
+  .site-header__start {
+    gap: var(--gap-nav);
+  }
+  .site-header__actions {
+    gap: var(--gap-actions);
+  }
+
+  .site-header__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+  .site-header__admin {
+    padding: var(--padding-chip-y) var(--padding-chip-x);
+  }
+
+  .site-header__desktop-only {
+    display: inline;
+  }
+  a.site-header__desktop-only,
+  .button.site-header__desktop-only {
+    display: inline-flex;
+  }
+  .site-header__mobile-only {
+    display: none;
+  }
+
+  .site-header__profile {
+    padding: var(--space-4) var(--padding-chip-x) var(--space-4) var(--space-4);
+    border: 1px solid var(--border-default);
+  }
+  .site-header__profile[aria-current='page'] {
+    background: var(--brand-subtle);
+    border-color: var(--brand-subtle-border);
+    color: var(--brand-default);
+  }
+  .site-header__profile[aria-current='page'] .avatar {
+    box-shadow: none;
+  }
+}
+
+@media (hover: hover) {
+  .site-header__profile:hover {
+    background: var(--bg-page);
+  }
+}
+
+/* ==========================================================================
+   Sprunglink „Zum Inhalt springen“ – erscheint nur beim Tabben
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 30;
+  padding: var(--padding-chip-y) var(--padding-chip-x);
+  border-radius: var(--radius-button);
+  background: var(--action-primary);
+  color: var(--text-on-action);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+/* Fokus nach dem Sprung ohne Rahmen um den ganzen Inhalt */
+main:focus {
+  outline: none;
+}

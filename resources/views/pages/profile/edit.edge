@@ -7,23 +7,62 @@
         class: 'profile-form',
         enctype: 'multipart/form-data',
       })
+        {{--
+          Profilfoto mit Vorschau (Alpine: imagePreview in resources/js/app.js)
+          - Nach der Auswahl erscheint das neue Foto sofort im Kreis.
+          - Typ und Größe werden schon im Browser geprüft – Grenzen und Texte
+            wie in app/validators/profile.ts (JPG/PNG/WebP, höchstens 2 MB).
+          - Das aktuelle Foto kommt über data-initial (Schutz vor XSS).
+          - Ohne Foto bleiben die Initialen sichtbar.
+        --}}
         @field.root({ name: 'avatar' })
           @!field.label({ text: 'Profilfoto' })
-          <div class="profile__head">
-            @if(profile.profileImage)
-              <img class="profile__avatar" src="{{ profile.profileImage }}" alt="Aktuelles Profilfoto" />
-            @else
-              <span class="profile__avatar">{{ profile.initials }}</span>
-            @end
-            <input
-              type="file"
-              name="avatar"
-              id="avatar"
-              accept="image/jpeg,image/png,image/webp"
-              class="field__input"
-            />
+          <div
+            class="profile__photo"
+            x-data="imagePreview"
+            data-initial="{{ profile.profileImage ?? '' }}"
+            data-max-bytes="2097152"
+            data-error-type="Erlaubt sind nur JPG-, PNG- und WebP-Bilder."
+            data-error-size="Das Profilfoto darf höchstens 2 MB groß sein."
+          >
+            <div class="profile__head">
+              {{-- Foto (aktuell oder Vorschau); ohne Foto ausgeblendet --}}
+              <img
+                class="profile__avatar"
+                src="{{ profile.profileImage ?? '' }}"
+                alt="Profilfoto"
+                x-show="src"
+                x-bind:src="src"
+                x-bind:alt="src === initial ? 'Aktuelles Profilfoto' : 'Vorschau des neuen Profilfotos'"
+                @if(!profile.profileImage)
+                  style="display: none"
+                @end
+              />
+              {{-- Initialen, solange kein Foto da ist --}}
+              <span
+                class="profile__avatar"
+                aria-hidden="true"
+                x-show="!src"
+                @if(profile.profileImage)
+                  style="display: none"
+                @end
+              >{{ profile.initials }}</span>
+
+              <input
+                type="file"
+                name="avatar"
+                id="avatar"
+                accept="image/jpeg,image/png,image/webp"
+                class="field__input"
+                aria-describedby="avatar-hint avatar-client-error"
+                x-on:change="pick($event)"
+                x-bind:aria-invalid="error ? 'true' : null"
+              />
+            </div>
+            <p id="avatar-hint" class="field__hint">JPG, PNG oder WebP, höchstens 2 MB. Ein neues Foto ersetzt das alte.</p>
+            {{-- Fehler aus der Prüfung im Browser --}}
+            <p id="avatar-client-error" class="field__error" role="alert" x-show="error" x-text="error" x-cloak></p>
           </div>
-          <p class="field__hint">JPG, PNG oder WebP, höchstens 2 MB. Ein neues Foto ersetzt das alte.</p>
           @!field.error()
         @end
 
