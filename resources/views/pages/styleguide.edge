@@ -104,6 +104,35 @@
           @!navLink({ href: '/admin', label: 'Admin-Bereich', icon: 'lucide:layout-dashboard', iconOnly: true })
         </div>
       </section>
+
+      {{-- Menü --}}
+      <section class="styleguide__section">
+        <h2 class="type-h2">Menü</h2>
+        <p class="type-body-small styleguide__muted">components/menu.edge · @menu({ icon, label, align }) … Einträge mit class „menu__item“ … @end</p>
+        <div class="styleguide__row">
+          <div class="styleguide__label"><span class="type-label">Neutral · Mit Gefahr</span></div>
+          @menu({ icon: 'lucide:settings', label: 'Einstellungen' })
+            <a href="#" class="menu__item" role="menuitem">
+              @svg('lucide:key-round', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Passwort ändern
+            </a>
+            <button type="button" class="menu__item" role="menuitem">
+              @svg('lucide:log-out', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Abmelden
+            </button>
+          @end
+          @menu({ icon: 'lucide:ellipsis-vertical', label: 'Aktionen für diesen Spot' })
+            <a href="#" class="menu__item" role="menuitem">
+              @svg('lucide:pencil', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Bearbeiten
+            </a>
+            <button type="button" class="menu__item menu__item--danger" role="menuitem">
+              @svg('lucide:trash-2', { class: 'menu__icon', width: 20, height: 20, 'aria-hidden': 'true' })
+              Löschen
+            </button>
+          @end
+        </div>
+      </section>
     </main>
   </body>
 </html>

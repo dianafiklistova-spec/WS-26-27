@@ -1,21 +1,14 @@
-@layouts.marketing()
-  <div class="home">
-    <article class="prose-card">
-      <div class="pc-top">
-        <span class="pc-status mono tag" style="color: var(--subtle);">
-          <span class="dot"></span>
-          404
-        </span>
-      </div>
-      <div class="pc-lead"><span>Nicht gefunden.</span> <em>Diese Seite gibt es nicht.</em></div>
-      <p class="pc-para">
-        Die Seite, die du aufrufen wolltest, existiert nicht oder wurde gelöscht. Prüfe die Adresse oder geh zurück zur Startseite.
-      </p>
-      <p class="pc-para">
-        @link({ route: 'home', class: 'il' })
-          Zurück zur Startseite
-        @end
-      </p>
-    </article>
+{{-- P14 · Fehlerseite 404 – Seite oder Spot nicht gefunden (Page Definition 5.14) --}}
+@layouts.app({ title: 'Nicht gefunden' })
+  <div class="empty">
+    <div class="empty__mark">
+      @svg('lucide:map-pin-off', { width: 24, height: 24, 'aria-hidden': 'true' })
+    </div>
+    <p class="empty__code">Fehler 404</p>
+    <h1>Hier ist nichts zu spotten</h1>
+    <p>
+      Die Seite oder der Spot existiert nicht oder wurde gelöscht. Prüfe die Adresse oder geh zurück zum Feed.
+    </p>
+    @!button({ text: 'Zurück zum Feed', route: 'home' })
   </div>
 @end

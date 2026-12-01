@@ -1,53 +1,40 @@
 {{--
-  Top-level app navigation. Add an entry here for every new area of your
-  app, and it shows up in the navigation bar with its active state handled.
+  Gemeinsames Layout für ALLE Seiten von SPOTTED (US-13 · Basis-Layout)
+
+  @layouts.app({ title: 'Mein Profil' })
+  … Inhalt der Seite …
+  @end
+
+  title:  Seitentitel im Browser-Tab → „Mein Profil – SPOTTED“
+  Ohne title steht nur „SPOTTED“ im Tab (z. B. Feed).
+
+  Aufbau:  Sprunglink → Header (components/site_header.edge) → <main> → Meldungen
+  <main> nutzt die Layout-Helfer aus base.css:
+  .page-container  max. 1200 px breit, Seitenrand mobil 16 px / ab 768 px 32 px
+  .page-main       Abstand zum Header oben und zum Seitenende unten
 --}}
-@let(nav = [
-  { label: 'Dashboard', route: 'dashboard', icon: 'lucide:house' },
-  { label: 'Profil', route: 'profile.show', icon: 'lucide:user' },
-])
 @let(pageTitle = $props.get('title'))
 <!DOCTYPE html>
 <html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ pageTitle ? `${pageTitle} - AdonisJS` : 'AdonisJS — Starter Kit' }}</title>
+    <title>{{ pageTitle ? `${pageTitle} – SPOTTED` : 'SPOTTED' }}</title>
+    {{-- Globale CSS- und JavaScript-Dateien einbinden --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('dumper')
   </head>
+
   <body>
-    <header class="header header--bar">
-      <div class="header__inner">
-        @!logo({ size: 28 })
-        <div class="header__right">
-          @link({ route: 'password.edit', class: 'btn btn--ghost btn--sm', 'aria-label': 'Einstellungen' })
-            @svg('lucide:settings', { width: 15, height: 15 })
-          @end
-          @form({ route: 'session.destroy', method: 'POST' })
-            <button type="submit" class="btn btn--secondary btn--sm">
-              @svg('lucide:log-out', { width: 15, height: 15 })
-              Log out
-            </button>
-          @end
-        </div>
-      </div>
-    </header>
-
-    <nav class="subnav">
-      <div class="subnav__inner">
-        @each(item in nav)
-          @navLink({ route: item.route, class: 'subnav__item' })
-            @if(item.icon)
-              @svg(item.icon, { width: 14, height: 14 })
-            @end
-            {{ item.label }}
-          @end
-        @end
-      </div>
-    </nav>
-
-    <div class="app-main">{{{ await $slots.main() }}}</div>
+    {{-- Barrierefreiheit: mit der Tab-Taste direkt zum Inhalt springen --}}
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+    {{-- Gemeinsamer Header (Gast / Angemeldet / Admin) --}}
+    @!siteHeader()
+    {{-- Hauptinhalt der jeweiligen Seite --}}
+    <main id="inhalt" class="page-container page-main" tabindex="-1">
+      {{{ await $slots.main() }}}
+    </main>
+    {{-- Erfolgs- und Fehlermeldungen anzeigen --}}
     @include('partials/flash_alerts')
   </body>
 </html>

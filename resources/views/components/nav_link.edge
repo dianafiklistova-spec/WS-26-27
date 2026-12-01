@@ -17,11 +17,11 @@
 @let(label = $props.get('label'))
 @let(icon = $props.get('icon'))
 @let(iconOnly = $props.get('iconOnly'))
-@let(classes = ['nav-item', iconOnly ? 'nav-item--icon-only' : ''].filter(Boolean).join(' '))
+@let(classes = ['nav-item', iconOnly ? 'nav-item--icon-only' : '', $props.get('class')].filter(Boolean).join(' '))
 
 <a {{
   $props
-    .except(['route', 'routeParams', 'href', 'exact', 'label', 'icon', 'iconOnly'])
+    .except(['route', 'routeParams', 'href', 'exact', 'label', 'icon', 'iconOnly', 'class'])
     .merge({
       href: linkHref,
       class: classes,

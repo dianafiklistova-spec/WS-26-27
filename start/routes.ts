@@ -30,8 +30,11 @@ router
 
 router
   .group(() => {
-    router.on('/dashboard').render('pages/dashboard').as('dashboard')
     router.post('logout', [controllers.Session, 'destroy'])
+
+    // Spot erstellen: PLATZHALTER, damit „+ Spot posten“ im Header funktioniert.
+    // Beim Umsetzen durch den Controller ersetzen, Name „spots.create“ beibehalten.
+    router.on('/spots/create').render('pages/spots/create').as('spots.create')
 
     // Eigenes Profil (US-02)
     router.get('profile', [controllers.Profile, 'show'])

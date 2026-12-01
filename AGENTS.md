@@ -35,6 +35,17 @@ Oberfläche komplett auf **Deutsch**, Ansprache in der **Du-Form**.
 - Formulare: Fehler direkt am Feld (`aria-describedby`) **und** bei mehreren Fehlern eine Zusammenfassung oben (Alert „Fehler“, `role="alert"`).
 - Aktuelle Seite in der Pagination: `aria-current="page"`. Umschalter (Folgen, Abstimmen, Filter): `aria-pressed` bzw. `aria-expanded`.
 
+## Seiten-Layout
+
+- **Jede Seite** nutzt das gemeinsame Layout: `@layouts.app({ title: 'Mein Profil' })` … `@end`
+  (`components/layouts/app.edge`). Es bringt den Header, `<main class="page-container page-main">`,
+  den Tab-Titel „… – SPOTTED“ und die Meldungen (Flash) mit. Kein eigenes `<html>`-Gerüst pro Seite.
+- Der **Header** (`components/site_header.edge`) zeigt je nach Status Gast / Angemeldet / Admin.
+  Abmelden und Passwort ändern stehen **nicht** im Header, sondern im Menü ⚙ auf „Mein Profil“.
+- „+ Spot posten“ verlinkt auf die Route **`spots.create`** (zurzeit ein Platzhalter in `start/routes.ts`).
+  Beim Umsetzen von „Spot erstellen“ den Routennamen beibehalten.
+- Es gibt **kein Dashboard**: Nach Login und Registrierung geht es zum Feed (`home`).
+
 ## Komponenten: Figma → Edge
 
 | Figma-Komponente                                           | Edge-Datei                                                        | Status               |
@@ -47,7 +58,7 @@ Oberfläche komplett auf **Deutsch**, Ansprache in der **Du-Form**.
 | Avatar (S/M/L · Foto/Initialen)                            | `components/avatar.edge` · `css/components/avatar.css`            | ✅ fertig            |
 | Logo (Platzhalter „SPOTTED“)                               | `components/logo.edge` · `css/components/logo.css`                | ✅ fertig            |
 | Nav-Item / Reiter                                          | `components/nav_link.edge` · `css/components/nav-item.css`        | ✅ fertig            |
-| Header (Gast/Angemeldet/Admin · Desktop/Mobil)             | `components/layouts/app.edge`                                     | anpassen             |
+| Header (Gast/Angemeldet/Admin · Desktop/Mobil)             | `components/site_header.edge` · `css/components/site-header.css`  | ✅ fertig            |
 | Chip, Feed-Switch, Badge                                   | `components/chip.edge`, `feed_switch.edge`, `badge.edge`          | neu                  |
 | Spot-Card (Feed/Gespeichert/Eigene)                        | `components/spot_card.edge`                                       | neu                  |
 | Pagination                                                 | `components/pagination.edge`                                      | neu                  |
@@ -55,7 +66,8 @@ Oberfläche komplett auf **Deutsch**, Ansprache in der **Du-Form**.
 | Autocomplete-Liste, Foto-Upload                            | `components/autocomplete.edge`, `photo_upload.edge`               | neu                  |
 | Abstimmung, Abstimmungs-Balken                             | `components/vote.edge`                                            | neu                  |
 | Kommentar, Kommentar-Eingabe                               | `components/comment.edge`, `comment_form.edge`                    | neu                  |
-| Dialog (Löschen bestätigen), Menü                          | `components/dialog.edge`, `menu.edge`                             | neu                  |
+| Menü (Neutral/Mit Gefahr)                                  | `components/menu.edge` · `css/components/menu.css`                | ✅ fertig            |
+| Dialog (Löschen bestätigen)                                | `components/dialog.edge`                                          | neu                  |
 
 **Alle fertigen Komponenten mit Beispielen: Seite `/styleguide`** (`pages/styleguide.edge`). Neue Komponenten dort ergänzen.
 CSS pro Komponente in `resources/css/components/<name>.css`, in `app.css` importieren.

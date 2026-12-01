@@ -7,6 +7,7 @@
   size:     's' (32px) | 'm' (40px, Standard) | 'l' (96px)
   src:      Profilfoto-URL; ohne Foto werden Initialen gezeigt
   name:     Nutzername – für den Alt-Text und um Initialen zu bilden
+  alt:      eigener Alt-Text ('' = dekorativ, z. B. wenn daneben schon Text steht)
   initials: eigene Initialen (sonst aus name gebildet)
 --}}
 @let(size = $props.get('size', 'm'))
@@ -14,14 +15,15 @@
 @let(cleanName = name ? String(name).replace('@', '') : '')
 @let(nameParts = cleanName.split(/[\s._-]+/).filter(Boolean))
 @let(initials = $props.get('initials') || nameParts.slice(0, 2).map((part) => part[0]).join(''))
-@let(classes = ['avatar', size !== 'm' ? `avatar--${size}` : ''].filter(Boolean).join(' '))
-@let(ownProps = ['size', 'name', 'initials', 'src'])
+@let(classes = ['avatar', size !== 'm' ? `avatar--${size}` : '', $props.get('class')].filter(Boolean).join(' '))
+@let(ownProps = ['size', 'name', 'initials', 'src', 'class', 'alt'])
+@let(altText = $props.has('alt') ? $props.get('alt') : name ? `Profilfoto von ${name}` : '')
 
 @if($props.get('src'))
   <img {{
     $props
       .except(ownProps)
-      .merge({ class: classes, src: $props.get('src'), alt: name ? `Profilfoto von ${name}` : '' })
+      .merge({ class: classes, src: $props.get('src'), alt: altText })
       .toAttrs()
   }} />
 @else
