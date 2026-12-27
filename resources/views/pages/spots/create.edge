@@ -1,0 +1,45 @@
+{{-- Grundgerüst der Seite mit Header und Navigation --}}
+@layouts.app({ title: 'Spot posten' })
+  {{-- Überschrift der Seite --}}
+  @page({ title: 'Spot posten' })
+    {{-- Formular, wird an die Route spots.store geschickt --}}
+    @form({ route: 'spots.store', method: 'POST' })
+      {{-- Beschreibung: großes Textfeld --}}
+      @field.root({ name: 'text' })
+        @!field.label({ text: 'Beschreibung' })
+        @!textarea.control({ rows: 4, class: 'field__input' })
+        @!field.error()
+      @end
+
+      {{-- Ort: einzeiliges Feld --}}
+      @field.root({ name: 'locationName' })
+        @!field.label({ text: 'Ort' })
+        @!input.control()
+        @!field.error()
+      @end
+
+      {{-- Stadt: Auswahlliste aus der Datenbank --}}
+      @field.root({ name: 'cityId' })
+        @!field.label({ text: 'Stadt' })
+        @!select.control({
+          class: 'field__input',
+          options: cities.map((city) => ({ name: city.name, value: String(city.id) })),
+        })
+        @!field.error()
+      @end
+
+      {{-- Kategorie: Auswahlliste aus der Datenbank --}}
+      @field.root({ name: 'categoryId' })
+        @!field.label({ text: 'Kategorie' })
+        @!select.control({
+          class: 'field__input',
+          options: categories.map((category) => ({ name: category.name, value: String(category.id) })),
+        })
+        @!field.error()
+      @end
+
+      {{-- Knopf zum Abschicken --}}
+      @!button({ text: 'Posten', type: 'submit' })
+    @end
+  @end
+@end
