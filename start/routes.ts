@@ -26,7 +26,12 @@ router
 router
   .group(() => {
     router.on('/dashboard').render('pages/dashboard').as('dashboard')
-    router.post('logout', [controllers.Session, 'destroy'])
+    router.post('logout', [controllers.Session, 'destroy']) 
+
+    // Spot erstellen (US-04): Formular anzeigen
+    router.get('spots/create', [controllers.Spot, 'create']).as('spots.create')
+    // Spot erstellen (US-04): abgeschickte Eingaben speichern
+    router.post('spots', [controllers.Spot, 'store']).as('spots.store')
 
     // Eigenes Profil (US-02)
     router.get('profile', [controllers.Profile, 'show'])
