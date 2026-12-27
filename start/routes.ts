@@ -11,7 +11,7 @@ import { middleware } from '#start/kernel'
 import { controllers } from '#generated/controllers'
 import router from '@adonisjs/core/services/router'
 
-router.on('/').render('pages/home').as('home')
+router.get('/', [controllers.Spot, 'index']).as('home')
 
 router
   .group(() => {
@@ -27,6 +27,10 @@ router
   .group(() => {
     router.on('/dashboard').render('pages/dashboard').as('dashboard')
     router.post('logout', [controllers.Session, 'destroy'])
+    // Spot erstellen (US-04): Formular anzeigen
+    router.get('spots/create', [controllers.Spot, 'create']).as('spots.create')
+    // Spot erstellen (US-04): abgeschickte Eingaben speichern
+    router.post('spots', [controllers.Spot, 'store']).as('spots.store')
 
     // Eigenes Profil (US-02)
     router.get('profile', [controllers.Profile, 'show'])

@@ -8,4 +8,5 @@ export const controllers = {
   Password: () => import('#controllers/password_controller'),
   Profile: () => import('#controllers/profile_controller'),
   Session: () => import('#controllers/session_controller'),
+  Spot: () => import('#controllers/spot_controller'),
 }
